@@ -1,0 +1,1 @@
+{"name":"knight","private":true,"type":"module","scripts":{"model":"bash model/run.sh","build":"bash build.sh"},"dependencies":{"@gltf-transform/cli":"^4.5.1","esbuild":"^0.28.2","three":"^0.187.0"}}
