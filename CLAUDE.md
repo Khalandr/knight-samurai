@@ -6,7 +6,7 @@ Read `docs/HOW-IT-WAS-MADE.md` once before changing anything. It explains every 
 
 ## Setup
 
-Needs Blender 5.3, Node 20+, bash, Python 3 with Pillow (only for contact sheets).
+Needs Blender 5.3, Node 20+ and bash. Nothing else: Blender brings its own Python and numpy.
 
 ```bash
 bash model/run.sh          # builds model/knight.blend and assets/*.glb, about 90 s
@@ -14,6 +14,8 @@ npm install                # once
 bash build.sh              # packs the viewer into dist/index.html
 python3 -m http.server -d dist 4874
 ```
+
+**Windows and Linux:** everything works off a Mac. On Windows run the commands in Git Bash or WSL and point to Blender, for example `BLENDER="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" bash model/run.sh`. On Linux `blender` on the PATH is found by itself. Check renders use whichever graphics card is there (OptiX, CUDA, HIP, oneAPI, Metal) and fall back to the processor. If `python3` is missing on Windows, `python -m http.server -d dist 4874` or `npx serve dist` does the same.
 
 If Blender is not found, set `BLENDER=/path/to/blender`. `bash model/run.sh noexport` skips the `.glb` export and is faster while iterating.
 
