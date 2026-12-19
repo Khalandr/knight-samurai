@@ -12,9 +12,12 @@ def quad(n, p, c, e=0):
 quad("floor", [(-20, -20, 0), (20, -20, 0), (20, 20, 0), (-20, 20, 0)], (.76, .79, .83))
 for x in (-2.2, 1.3): o = quad("card", [(x, -3.2, 0), (x + .6, -3.4, 0), (x + .6, -3.4, 3), (x, -3.2, 3)], (.01, .01, .01)); o.visible_camera = o.visible_shadow = o.visible_diffuse = False
 w = bpy.data.worlds.new("w"); s.world = w; w.use_nodes = True; b = next(x for x in w.node_tree.nodes if x.type == "BACKGROUND"); b.inputs[0].default_value = (.95, .97, 1, 1); b.inputs[1].default_value = .55
-s.render.engine = "CYCLES"; s.cycles.samples = samples; s.cycles.use_denoising = True; p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
+s.render.engine = "CYCLES"; s.cycles.samples = samples; s.cycles.use_denoising = True; p = bpy.context.preferences.addons["cycles"].preferences; gpu = False
+for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):        # whichever graphics card this machine has; none: the processor
+    try: p.compute_device_type = kind; p.get_devices(); gpu = any(d.type != "CPU" for d in p.devices); break
+    except Exception: pass
 for d in p.devices: d.use = True
-s.cycles.device = "GPU"; s.view_settings.view_transform = "Standard"; s.render.resolution_x = s.render.resolution_y = 1000
+s.cycles.device = "GPU" if gpu else "CPU"; s.view_settings.view_transform = "Standard"; s.render.resolution_x = s.render.resolution_y = 1000
 c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); s.collection.objects.link(c); s.camera = c; c.data.lens = 85
 for i, q in enumerate(shots):
     clip, f, yaw, zoom, *hide = q.split(":"); hide = hide[0].split(",") if hide and hide[0] else []
